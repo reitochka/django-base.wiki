@@ -29,3 +29,12 @@ $ sudo ftpasswd --passwd --file=/etc/proftpd/ftpd.passwd --name=wordpress --shel
 * home — домашний каталог — папка доступ к которой мы будем предоставлять, обычно каталог с сайтом
 * uid — id пользователя ftp (узнать id вашего пользователя можно выполнив в консоли команду «id ftp» — результат вернет id пользователя и покажет id группы)
 * gid — id группы, мы используем 33 — это ид группы www-data
+#### 6. Перезапуск 
+```
+$ sudo service proftpd restart
+```
+7. Другие команды ftp сервера 
+```
+$ sudo service proftpd status
+$ sudo service proftpd start
+```
