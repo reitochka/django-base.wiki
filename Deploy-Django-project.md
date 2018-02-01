@@ -1,37 +1,31 @@
 ## How to deploy server:
 1. Для начала подключаемся через терминал к серверу:
-
-`$ ssh root@127.0.0.1`
+```$ ssh root@127.0.0.1```
 
 2. При первом подключении к VPSке, ее нужно обновить:
-
-`$ sudo apt-get update`
-
-`$ sudo apt-get upgrade`
+```
+$ sudo apt-get update
+$ sudo apt-get upgrade
+```
 
 3. Далее создаем новго пользователя, чтобы не работать под root'ом:
-
-`$ sudo groupadd admin`
-
-`$ sudo adduser <username>`
-
-`$ sudo usermod -a -G admin <username>`
-
-`$ sudo dpkg-statoverride --update -add root admin 4750 /bin/su`
-
-`$ su <username>`
+```
+$ sudo groupadd admin
+$ sudo adduser <username>
+$ sudo usermod -a -G admin <username>
+$ sudo dpkg-statoverride --update -add root admin 4750 /bin/su
+$ su <username>
+```
 
 4. Настраиваем локали:
-
-`$ sudo locale-gen en_US en_US.UTF-8`
-
-`$ sudo dpkg-reconfigure locales`
+```$ sudo locale-gen en_US en_US.UTF-8
+$ sudo dpkg-reconfigure locales```
 
 проверяем командой `$locale`, если что-то не настроилось, добиваем вручную:
-
-`$ export LC_ALL="en_US.UTF-8"`
-
-`$export LANGUAGE="en_US.UTF-8"`
+```
+$ export LC_ALL="en_US.UTF-8"
+$export LANGUAGE="en_US.UTF-8"
+```
 
 
 To connect to server via ssh without password, need to do on your computer:
