@@ -5,8 +5,8 @@
 
 При первом подключении к VPSке, ее нужно обновить:
 
-`$ sudo apt-get update
-$ sudo apt-get upgrade`
+`$ sudo apt-get update`
+`$ sudo apt-get upgrade`
 
 Далее создаем новго пользователя, чтобы не работать под root'ом:
 
