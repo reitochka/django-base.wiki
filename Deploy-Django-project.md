@@ -1,9 +1,9 @@
-How to deploy server:
-Connect to server, write it in terminal on your computer (change localhost to your server):
-$ ssh root@127.0.0.1
-After 1rst start server, we need to update server:
-$ sudo apt-get update
-$ sudo apt-get upgrade
+## How to deploy server:
+Для начала подключаемся через терминал к серверу:
+`$ ssh root@127.0.0.1`
+При первом подключении к VPSке, ее нужно обновить:
+`$ sudo apt-get update`
+`$ sudo apt-get upgrade`
 Have to make new user:
 $ sudo groupadd admin
 $ sudo adduser <username>
