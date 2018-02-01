@@ -1,5 +1,5 @@
-## How to deploy server:
-1. Для начала подключаемся через терминал к серверу:
+## Первичная настройка VPS:
+1. Для начала подключаемся через терминал к серверу под root'ом:
 ```
 $ ssh root@127.0.0.1
 ```
@@ -10,13 +10,13 @@ $ sudo apt-get update
 $ sudo apt-get upgrade
 ```
 
-3. Далее создаем новго пользователя, чтобы не работать под root'ом:
+3. Создаем новго пользователя, чтобы не работать под root'ом:
 ```
 $ sudo groupadd admin
 $ sudo adduser <username>
 $ sudo usermod -a -G admin <username>
 $ sudo dpkg-statoverride --update -add root admin 4750 /bin/su
-$ su <username>
+$ su <username>  // логинимся под новым пользователем
 ```
 
 4. Настраиваем локали:
@@ -31,36 +31,36 @@ $ export LC_ALL="en_US.UTF-8"
 $ export LANGUAGE="en_US.UTF-8"
 ```
 
-
 5. To connect to server via ssh without password, need to do on your computer:
 ```
 $ ssh-copy-id <username>@server
 ```
 
-6. Install all needed packages:
+6. Устанавливаем все необходимые пакеты:
 ```
 $ sudo apt-get install nano python3 nginx python3-setuptools python3-venv python3-dev git build-essential supervisor mysql-server libmysqlclient-dev
 ```
 
-7. Create and activate virtual enviroment:
+7. Создаем и активируем виртуальное окружение:
 ```
 $ python3 -m venv <venv_name>
 $ source <venv_name>/bin/activate
 ```
 
-8. Install all needed libraries for python:
+8. Устанавливаем все необходимые либы для Python:
 ```
 (<venv_name>) pip install django gunicorn mysqlclient 
 ```
 
-9. Clone your project from working repository:
+9. Клонируем готовый проект с Git:
 ```
 $ git clone https://github.com/<project_name>.git
 ```
-затем зайдите в папку проекта `cd <project_name>` и сделайте `git init`
 
-10. Change <project_name>/settings.py:
+10. Меняем <project_name>/settings.py:
+```
 ALLOWED_HOSTS = ['127.0.0.1', 'your_server_host']
+```
 
 11.  How to install and run MySql server:
 Set mysql-server and follow the instructions:
@@ -70,6 +70,8 @@ $ sudo mysql_secure_installation
 Creatre db for Django-app:
 ```
 $ sudo mysql -u root -p
+```
+```
 > CREATE DATABASE <djangoapp_db> CHARACTER SET UTF8;
 > CREATE USER <username>@localhost IDENTIFIED BY 'password';
 > GRANT ALL PRIVILEGES ON <djangoapp_db>.* TO '<username>'@'localhost';
