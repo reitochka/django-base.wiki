@@ -1,6 +1,6 @@
 1. Нужно VENV 
 - если его нет, то создаем
-$ python3 -m venv <venv_name>
+```$ python3 -m venv <venv_name>```
 - активируем его
 $ source <venv_name>/bin/activate
 -  если у нас свежая VPS или чистая ОС, то накатываем доп пакеты для корректной работы всего:
