@@ -62,12 +62,12 @@ $ git clone https://github.com/<project_name>.git
 ALLOWED_HOSTS = ['127.0.0.1', 'your_server_host']
 ```
 
-11.  How to install and run MySql server:
-Set mysql-server and follow the instructions:
+11.  Устанавливаем и запускаем MySql сервер:
+Пишем команду в терминал и отвечаем yes\no на вопросы:
 ```
 $ sudo mysql_secure_installation
 ```
-Creatre db for Django-app:
+После установки нужно создать БД для нашего приложения:
 ```
 $ sudo mysql -u root -p
 ```
@@ -80,7 +80,7 @@ $ sudo mysql -u root -p
 ```
 
 
-12. Set database Django-app
+12. Настраиваем БД под наше приложение
 ```
 (<name_of_venv>) python manage.py migrate
 (<name_of_venv>) python manage.py makemigrations
@@ -118,7 +118,7 @@ start nginx:
 ```
 $ sudo service nginx restart
 ```
-or
+или
 ```
 $ sudo /etc/init.d/nginx restart
 ```
@@ -134,7 +134,7 @@ bind = '127.0.0.1:8000'
 workers = 3
 user = '<username>'
 ```
-Configure and run supervisor for gunicorn:
+15. Configure and run supervisor for gunicorn:
 ```
 $ sudo nano /etc/supervisor/conf.d/<project_name>.conf
 ```
@@ -147,11 +147,26 @@ user = <username>
 autorestart = true
 redidect_stderr = true
 ```
-and run supervisor:
+и запускуаем supervisor если он еще не запущен:
 ```
 $ sudo supervisord
 ```
 
+Перечитываем обновленные конфиги
+```
+$ supervisorctl reread
+```
+```
+$ supervisorctl update
+```
+Get status of project
+```
+$ supervisorctl status <project_name>
+```
+Restart project
+```
+$ supervisorctl restart <project_name>
+```
 
 ## How to use git:
 Create new short name for repository
@@ -162,16 +177,8 @@ Upload last update
 $ git add * (or names of needed files)
 $ git commit -m 'Comment for commit'
 $ git push <myproj> master
-How to use supervisor:
-Read updated configs
-$ supervisorctl reread
-???
-$ supervisorctl update
-Get status of project
-$ supervisorctl status <myproject>
-Restart project
-$ supervisorctl restart <myproject>
-How to use mysql:
+
+## How to use mysql:
 Connect to database
 $ sudo mysql -u <username> -p
 Some commands to show some info
