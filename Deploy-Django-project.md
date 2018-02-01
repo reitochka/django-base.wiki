@@ -49,7 +49,7 @@ $ source <venv_name>/bin/activate
 
 8. Устанавливаем все необходимые либы для Python:
 ```
-(<venv_name>) pip install django gunicorn mysqlclient 
+(<venv_name>) pip install django gunicorn mysqlclient django-widget-tweaks
 ```
 
 9. Клонируем готовый проект с Git:
@@ -93,17 +93,17 @@ $ python manage.py collectstatic
 
 13. Start nginx frond-end server, make new config
 ```
-$ sudo nano /etc/nginx/sites-enabled/my_conf.conf
+$ sudo nano /etc/nginx/sites-enabled/<project_name>.conf
 ```
 and copy this:
 ```
 server {
     listen 80;
-    server_name 111.222.333.44; #либо ip, либо доменное имя
+    server_name 111.222.333.444; #либо ip, либо доменное имя
     access_log  /var/log/nginx/example.log;
 
     location  /static {
-        alias /home/admin/project/app/static;
+        alias /home/<username>/<project_name>/<app_name>/static; # меняем строку
     }
 
     location / {
@@ -122,10 +122,11 @@ or
 ```
 $ sudo /etc/init.d/nginx restart
 ```
+если nginx не запустился то смотрим что запущено на порту: `fuser -v -n tcp 80` и убиваем процесс с помощью `sudo fuser -k 80/tcp`
 
-14. Start gunicorn, make new gunicorn config:
+14. Создаем конфиг и запускаем gunicorn:
 ```
-$ nano /path/to/<name_of_project>/<name_of_project>/gunicorn.conf.py
+$ sudo nano /path/to/<project_folder>/<project_name>/gunicorn.conf.py
 ```
 and copy this:
 ```
@@ -134,19 +135,25 @@ workers = 3
 user = '<username>'
 ```
 Configure and run supervisor for gunicorn:
-$ sudo nano /etc/supervisor/conf.d/<name_of_project>.conf
+```
+$ sudo nano /etc/supervisor/conf.d/<project_name>.conf
+```
 and add this info:
-
-[program:<name_of_project>]
-command = /path/to/<name_of_venv>/bin/gunicorn <name_of_project>.wsgi:application -c /path/to/<name_of_project>/<name_of_project>/gunicorn.conf.py
-directory = /path/to/<name_of_project>
+```
+[program:<project_name>]
+command = /path/to/<venv_name>/bin/gunicorn <project_name>.wsgi:application -c /path/to/<project_folder>/<project_name>/gunicorn.conf.py
+directory = /path/to/<project_folder>
 user = <username>
 autorestart = true
 redidect_stderr = true
+```
 and run supervisor:
-
+```
 $ sudo supervisord
-How to use git:
+```
+
+
+## How to use git:
 Create new short name for repository
 $ git remote add <myproj> master
 Download last update
