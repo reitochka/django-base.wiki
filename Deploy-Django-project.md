@@ -154,18 +154,18 @@ $ sudo supervisord
 
 Перечитываем обновленные конфиги
 ```
-$ supervisorctl reread
+$ sudo supervisorctl reread
 ```
 ```
-$ supervisorctl update
+$ sudo supervisorctl update
 ```
 Get status of project
 ```
-$ supervisorctl status <project_name>
+$ sudo supervisorctl status <project_name>
 ```
 Restart project
 ```
-$ supervisorctl restart <project_name>
+$ sudo supervisorctl restart <project_name>
 ```
 
 ## How to use git:
