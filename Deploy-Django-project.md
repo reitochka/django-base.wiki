@@ -1,6 +1,8 @@
 ## How to deploy server:
 1. Для начала подключаемся через терминал к серверу:
-```$ ssh root@127.0.0.1```
+```
+$ ssh root@127.0.0.1
+```
 
 2. При первом подключении к VPSке, ее нужно обновить:
 ```
@@ -18,8 +20,10 @@ $ su <username>
 ```
 
 4. Настраиваем локали:
-```$ sudo locale-gen en_US en_US.UTF-8
-$ sudo dpkg-reconfigure locales```
+```
+$ sudo locale-gen en_US en_US.UTF-8
+$ sudo dpkg-reconfigure locales
+```
 
 проверяем командой `$locale`, если что-то не настроилось, добиваем вручную:
 ```
