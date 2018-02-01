@@ -1,25 +1,33 @@
 ## How to deploy server:
 Для начала подключаемся через терминал к серверу:
+
 `$ ssh root@127.0.0.1`
 
 При первом подключении к VPSке, ее нужно обновить:
 
 `$ sudo apt-get update
 $ sudo apt-get upgrade`
-Have to make new user:
-$ sudo groupadd admin
+
+Далее создаем новго пользователя, чтобы не работать под root'ом:
+
+`$ sudo groupadd admin
 $ sudo adduser <username>
 $ sudo usermod -a -G admin <username>
 $ sudo dpkg-statoverride --update -add root admin 4750 /bin/su
-$ su <username>
-Changing locales:
-$ sudo nano /etc/default/locale
-add to this file info:
+$ su <username>`
 
-LANGUAGE=en_US.UTF-8
+Настраиваем локали:
+открываем файл
+
+`$ sudo nano /etc/default/locale`
+
+и добавляем эти строки:
+
+`LANGUAGE=en_US.UTF-8
 LC_ALL=en_US.UTF-8
 LANG=en_US.UTF-8
-LC_TYPE=en_US.UTF-8
+LC_TYPE=en_US.UTF-8`
+
 and then activate changes:
 
 $ sudo locale-gen en_US en_US.UTF-8
