@@ -91,11 +91,11 @@ Collect static files in Django-app
 $ python manage.py collectstatic
 ```
 
-13. Start nginx frond-end server, make new config
+13. Создаем новый конфиг nginx'a, запускаем его:
 ```
 $ sudo nano /etc/nginx/sites-enabled/<project_name>.conf
 ```
-and copy this:
+и добавляем:
 ```
 server {
     listen 80;
@@ -114,7 +114,7 @@ server {
     }
   }
 ```
-start nginx:
+запускаем nginx:
 ```
 $ sudo service nginx restart
 ```
@@ -167,6 +167,8 @@ Restart project
 ```
 $ sudo supervisorctl restart <project_name>
 ```
+
+16. https://certbot.eff.org/
 
 ## How to use git:
 Create new short name for repository
