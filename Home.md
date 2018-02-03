@@ -1,1 +1,2 @@
-Welcome to the django-base wiki!
+## Олгавление
+* [Deploy Django проекта](https://github.com/reitochka/django-base/wiki/Deploy-Django-project)
