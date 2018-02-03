@@ -37,6 +37,10 @@ $ ssh-copy-id <username>@server
 ```
 
 6. Устанавливаем все необходимые пакеты:
+для начала обновляем pip
+```
+pip install --upgrade pip
+```
 ```
 $ sudo apt-get install nano python3 nginx python3-setuptools python3-venv python3-dev git build-essential supervisor mysql-server libmysqlclient-dev
 ```
