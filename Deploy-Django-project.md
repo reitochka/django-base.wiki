@@ -110,6 +110,9 @@ server {
     location  /static {
         alias /home/<username>/<project_name>/<app_name>/static; # меняем строку
     }
+    location  /media {
+        alias /home/<username>/<project_name>/<app_name>/media; # меняем строку
+    }
 
     location / {
         proxy_pass http://127.0.0.1:8000; 
