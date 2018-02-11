@@ -180,27 +180,43 @@ $ sudo supervisorctl restart <project_name>
 
 ## How to use git:
 Create new short name for repository
+```
 $ git remote add <myproj> master
+```
 Download last update
+```
 $ git pull <myproj> master
+```
 Upload last update
+```
 $ git add * (or names of needed files)
 $ git commit -m 'Comment for commit'
 $ git push <myproj> master
+```
 
 ## How to use mysql:
 Connect to database
+```
 $ sudo mysql -u <username> -p
+```
 Some commands to show some info
+```
 > SHOW DATABASEES;
 > USE <database_name>;
 > SHOW TABLES;
 > SHOW COLUMNS FROM <table_name>;
 > SELECT * FROM <table_name>
+```
 How to make database dump
+```
 $ mysqldump -u <username> -p dbname_old > dbname.sql
 $ mysql -u <username2> -p dbname_new < dbname.sql
+```
 How to start mysql server
+```
 $ sudo /etc/init.d/mysql start
+```
 delete smth
+```
 > DLETE FROM <table_name> WHERE <column> like '%some_text%' LIMIT 1;
+```
