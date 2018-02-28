@@ -82,28 +82,34 @@ urlpatterns = [
     url(r'^$', views.index, name="index"),
 ]
 ```
-- создаем файл <name_of_app>/forms.py, его можно оставить пустым
-- в файле <name_of_project>/urls.py добавляем:
+- создаем файл ```<name_of_app>/forms.py```, его можно оставить пустым
+- в файле ```<name_of_project>/urls.py``` добавляем:
+```
 from django.conf.urls import url, include
 ...
 urlpatterns = [
     ...
     url(r'^', include("<name_of_app>.urls")),
 ]
+```
 
 5. Настраиваем Git:
-- для начала переходим в папку где лежит manage.py и делаем: 
-git init
-- заодно сразу создаем гитигнор:
-touch .gitignore
+- для начала переходим в папку где лежит manage.py и делаем: ```git init```
+- заодно сразу создаем гитигнор: ```touch .gitignore```
 и заносим в него что-то типо:
-_pycache_/
+```
+__pycache__/
 /<name_of_app>/migrations/
 /<db_name>
 /.idea
+```
 - создаем короткое имя для репозитория:
+```
 git remote add <short_name> <link_to_repo>
+```
 - заливаем первый коммит:
+```
 git add * (or names of needed files)
 git commit -m 'Comment for commit'
 git push <short_name> master
+```
