@@ -5,16 +5,12 @@
 * Проверка на удаление:
 ```
 $(':text').keyup(function(e) { 
-        if (e.keyCode == 8 || e.keyCode == 46) { //backspace and delete key
-            enableSaveBtn();
-        } else { // rest ignore
-            e.preventDefault();
-        }
+        if (e.keyCode == 8 || e.keyCode == 46) { 
+            // do smth
+        } 
     });
 ```
 * Проверка, что текст вставили:
  ```
-$(':text').bind('paste', function(e) { // text pasted
-        enableSaveBtn();
-    });
+$(':text').bind('paste', function(e) {});
 ```
