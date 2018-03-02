@@ -3,7 +3,8 @@
 * `$('#wallet-number').on('input', function() {});` -- срабатывается всегда (при вводе и удалении), кроме тех случаев, когда к полю не применили mask input
 * `$('#wallet-number').keypress(function() {});` -- проверка, что ввели что-то с клавиатуры (не работает если скопировать что-то в поле)
 * Проверка на удаление:
-```$(':text').keyup(function(e) { 
+```
+$(':text').keyup(function(e) { 
         if (e.keyCode == 8 || e.keyCode == 46) { //backspace and delete key
             enableSaveBtn();
         } else { // rest ignore
@@ -12,7 +13,8 @@
     });
 ```
 * Проверка, что текст вставили:
- ```$(':text').bind('paste', function(e) { // text pasted
+ ```
+$(':text').bind('paste', function(e) { // text pasted
         enableSaveBtn();
     });
 ```
