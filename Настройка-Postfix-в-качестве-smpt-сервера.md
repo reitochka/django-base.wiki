@@ -5,8 +5,9 @@ https://habrahabr.ru/post/151904/
 https://www.alexeykopytko.com/2014/postfix-opendkim/
 http://debian-help.ru/articles/izmenit-hostname-na-servere-s-debian-linux/
 
-## Настройка DNS зоны (0.0.0.0 заменить на свой ip и yourdomain.com заменить на свой домен):
-Субдомен           Класс   Приор.   Адрес
+## Настройка DNS зоны:
+### (0.0.0.0 заменить на свой ip и yourdomain.com заменить на свой домен)
+> Субдомен           Класс   Приор.   Адрес
 @ 	           NS	   0	    ns1.reg.ru.
 @ 	           NS	   1	    ns2.reg.ru.	
 @ 	           A		    62.109.7.144
