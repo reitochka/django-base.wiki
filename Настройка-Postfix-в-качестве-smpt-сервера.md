@@ -12,10 +12,10 @@ http://debian-help.ru/articles/izmenit-hostname-na-servere-s-debian-linux/
 Субдомен           Класс   Приор.   Адрес
 @ 	           NS	   0	    ns1.reg.ru.
 @ 	           NS	   1	    ns2.reg.ru.	
-@ 	           A		    62.109.7.144
-www 	           A		    62.109.7.144
-mail 	           A		    62.109.7.144
-smtp 	           A		    62.109.7.144
+@ 	           A		    0.0.0.0
+www 	           A		    0.0.0.0
+mail 	           A		    0.0.0.0
+smtp 	           A		    0.0.0.0
 @ 	           MX	   10	    mail.yourdomain.com
 @ 	           TXT		    v=spf1 a mx ip4:62.109.7.144 ~all
 _dmarc 	           TXT		    v=DMARC1; p=none; sp=none;
