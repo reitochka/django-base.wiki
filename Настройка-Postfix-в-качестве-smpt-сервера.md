@@ -18,9 +18,9 @@ mail 	           A		    0.0.0.0
 smtp 	           A		    0.0.0.0
 @ 	           MX	   10	    mail.yourdomain.com
 @ 	           TXT		    v=spf1 a mx ip4:0.0.0.0 ~all
-_dmarc 	           TXT		    v=DMARC1; p=none; sp=none;
+_dmarc 	           TXT		    v=DMARC1; p=none; sp=none; (либо p=reject)
 smtp._domainkey    TXT              k=rsa; p=YOUR-PUBLIC-KEY-ys8d7f66df65sdf
-_adsp._domainkey   TXT              dkim-all
+_adsp._domainkey   TXT              dkim=all
 _domainkey         TXT              t=y; o=~;
 ```
 ## Установка Postfix
