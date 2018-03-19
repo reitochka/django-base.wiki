@@ -17,7 +17,7 @@ www 	           A		    0.0.0.0
 mail 	           A		    0.0.0.0
 smtp 	           A		    0.0.0.0
 @ 	           MX	   10	    mail.yourdomain.com
-@ 	           TXT		    v=spf1 a mx ip4:62.109.7.144 ~all
+@ 	           TXT		    v=spf1 a mx ip4:0.0.0.0 ~all
 _dmarc 	           TXT		    v=DMARC1; p=none; sp=none;
 smtp._domainkey    TXT              k=rsa; p=YOUR-PUBLIC-KEY-ys8d7f66df65sdf
 _adsp._domainkey   TXT              dkim-all
