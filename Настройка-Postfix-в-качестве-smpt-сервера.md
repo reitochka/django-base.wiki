@@ -115,3 +115,98 @@ socket listen {
 ```
 sudo /etc/init.d/dovecot restart
 ```
+## Настройка OpenDKIM 
+1. Если настройка OpenDKIM производится для сервера servername.yourdomain.com который отвечает за почту домена yourdomain.com, то необходимо убедиться что:
+команда  `$ hostname -f; hostname; hostname -d `возвращает:
+```
+servername.yourdomain.com
+servername
+yourdomain.com
+```
+
+Если это не так, то необходимо настроить хост следующим образом:
+  * Меняем hostname с помощью команды
+  ```
+  hostname servername
+  ```
+  * Меняем hostname в файле /etc/hostname:
+  ```
+  servername
+  ```
+  * Меняем host в файле /etc/hosts:
+  ```
+  1.1.1.1    servername.yourdomain.com  servername
+  ```
+2.  Устанавливаем opendkim
+```
+sudo apt install opendkim opendkim-tools
+```
+3.  Создадим набор ключей для сервера исходя из его имени.
+```
+sudo mkdir /etc/opendkim/
+sudo opendkim-genkey -D /etc/opendkim/ -d $(hostname -d) -s $(hostname)
+```
+4.  Зададим корректные права на доступ к ключам и защитим их от случайной перезаписи.
+```
+sudo chgrp opendkim /etc/opendkim/*
+sudo chmod g+r /etc/opendkim/*
+sudo chown opendkim /etc/opendkim/*.private
+sudo chmod go-rwx,a-w /etc/opendkim/*.private
+sudo chmod a+r /etc/opendkim/*.txt
+sudo chattr +i /etc/opendkim/*.txt /etc/opendkim/*.private
+```
+5.  Пропишем ключи в конфигурационных файлах.
+```
+sudo echo $(hostname -f | sed s/\\./._domainkey./) $(hostname -d):$(hostname):$(ls /etc/opendkim/*.private) | sudo tee -a /etc/opendkim/keytable
+sudo echo $(hostname -d) $(hostname -f | sed s/\\./._domainkey./) | sudo tee -a /etc/opendkim/signingtable
+```
+6.  Запишем базовую конфигурацию для OpenDKIM включающую только добавление подписей (построчно вводим следубщие строчки).
+```
+sudo tee -a /etc/opendkim.conf  <<EOF
+Canonicalization relaxed/relaxed
+Mode s
+KeyTable file:/etc/opendkim/keytable
+SigningTable file:/etc/opendkim/signingtable
+SoftwareHeader yes
+Socket /var/spool/postfix/var/run/opendkim/opendkim.sock
+PidFile /var/run/opendkim/opendkim.pid
+UserID opendkim
+EOF
+```
+7.  Дадим Postfix доступ к сокету OpenDKIM.
+```
+gpasswd -a postfix opendkim
+```
+8.  Настроим Postfix на использование OpenDKIM с учетом работы того в chroot.
+```
+sudo postconf -e 'milter_default_action=accept'
+sudo postconf -e 'milter_protocol=2'
+sudo postconf -e 'smtpd_milters=unix:/var/run/opendkim/opendkim.sock'
+sudo postconf -e 'non_smtpd_milters=unix:/var/run/opendkim/opendkim.sock'
+sudo echo SOCKET="local:/var/spool/postfix/var/run/opendkim/opendkim.sock" | sudo tee -a /etc/default/opendkim
+sudo echo RUNDIR=/var/spool/postfix/var/run/opendkim | sudo tee -a /etc/default/opendkim
+sudo mkdir -p /var/spool/postfix/var/run/opendkim
+sudo chown opendkim:opendkim /var/spool/postfix/var/run/opendkim
+```
+9.  Postfix должен использовать TLS для общения с другими серверами, если возможно
+```
+sudo postconf -e 'smtp_tls_security_level=may'
+```
+10.  Перезапустим все задействованные службы.
+```
+sudo service opendkim restart
+sudo service postfix reload
+```
+11.  Посмотрим публичный ключ и добавим его в DNS.
+```
+cat /etc/opendkim/*.txt
+```
+12.  Наконец, проверим что публичный ключ виден миру.
+```
+dig +short TXT $(hostname -f | sed s/\\./._domainkey./)
+```
+13.  Можно попросить весь интернет не принимать письма без DKIM-подписи с вашего домена. (необходимо добавить следующие DNS записи )
+```
+_adsp._domainkey   TXT   "dkim=all"
+_dmarc             TXT   "v=DMARC1; p=reject"
+```
