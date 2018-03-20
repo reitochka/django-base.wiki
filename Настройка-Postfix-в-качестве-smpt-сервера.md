@@ -49,5 +49,69 @@ sudo dpkg-reconfigure postfix
          ``` sudo postconf -e 'home_mailbox = Maildir/' ```
       * либо непосредственно в файле конфигураци /etc/postfix/main.cf, например: 
          ``` home_mailbox = Maildir/ ```
-4.  ggg
-
+4.  Настройте Postfix на SMTP-AUTH с использованием SASL (Dovecot SASL), изменения конфига main.cf:
+```
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth-client
+smtpd_sasl_local_domain =
+smtpd_sasl_security_options = noanonymous
+broken_sasl_auth_clients = yes
+smtpd_sasl_auth_enable = yes
+smtpd_recipient_restrictions = permit_sasl_authenticated,permit_mynetworks,reject_unauth_destination
+```
+> Настройка smtpd_sasl_path является путем, относительным к каталогу запросов Postfix.
+5.  Далее создайте или получите цифровой сертификат для TLS. Смотрите подробности в разделе Сертификаты. Этот пример также использует Центр сертификации (CA). Для информации по созданию сертификатов CA смотрите раздел Центр сертификации. 
+(Если вы используете собственный Центр сертификации, для подписи сертификата введите:
+```
+smtpd_tls_CAfile = /etc/ssl/certs/cacert.pem
+```
+)
+6.  Как только у вас появился сертификат, настройте Postfix на использование TLS шифрования как для входящей, так и для исходящей почты:
+```
+smtp_tls_security_level = may
+smtpd_tls_security_level = may
+smtp_tls_note_starttls_offer = yes
+smtpd_tls_key_file = /etc/ssl/private/server.key
+smtpd_tls_cert_file = /etc/ssl/certs/server.crt
+smtpd_tls_loglevel = 1
+smtpd_tls_received_header = yes
+myhostname = mail.yourdomain.com
+```
+7.  Начальная настройка postfix закончена. Выполните следующую команду для перезапуска сервиса postfix:
+```
+sudo /etc/init.d/postfix restart
+```
+## Настройка Dovecot SASL
+1.  Чтобы разрешить Dovecot SASL, требуется установить пакет dovecot-common. Для этого из терминала введите следующее:
+```
+sudo apt-get install dovecot-common
+```
+2.  Далее потребуется отредактировать /etc/dovecot/dovecot.conf. В секции auth default снимите комментарий с опции socket listen и измените ее следующим образом:
+```
+mechanisms = plain login
+socket listen {
+    #master {
+      # Master socket provides access to userdb information. It's typically
+      # used to give Dovecot's local delivery agent access to userdb so it
+      # can find mailbox locations.
+      #path = /var/run/dovecot/auth-master
+      #mode = 0600
+      # Default user/group is the one who started dovecot-auth (root)
+      #user = 
+      #group = 
+    #}
+    client {
+      # The client socket is generally safe to export to everyone. Typical use
+      # is to export it to your SMTP server so it can do SMTP AUTH lookups
+      # using it.
+      path = /var/spool/postfix/private/auth-client
+      mode = 0660
+      user = postfix
+      group = postfix
+    }
+  }
+```
+3.  После того, как Dovecot настроен, перезапустите его:
+```
+sudo /etc/init.d/dovecot restart
+```
