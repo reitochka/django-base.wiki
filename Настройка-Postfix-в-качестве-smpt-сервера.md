@@ -46,8 +46,8 @@ sudo dpkg-reconfigure postfix
 ```
 3.  Последующие изменения конфига postfix можно производить 2 способами:
       * используя команду postconf, например: 
-         ```sudo postconf -e 'home_mailbox = Maildir/'```
+         ``` sudo postconf -e 'home_mailbox = Maildir/' ```
       * либо непосредственно в файле конфигураци /etc/postfix/main.cf, например: 
-         ```home_mailbox = Maildir/```
+         ``` home_mailbox = Maildir/ ```
 4.  ggg
 
