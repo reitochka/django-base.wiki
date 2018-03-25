@@ -1,4 +1,4 @@
-1. Нужно VENV 
+### 1. Прежде всего необходимо VENV 
 - если его нет, то создаем
 ```$ python3 -m venv <venv_name>```
 - активируем его
@@ -12,7 +12,7 @@ $ sudo apt-get install python3 nginx python3-setuptools python3-venv python3-dev
 (<venv_name>) pip install django gunicorn mysqlclient django-widget-tweaks
 ```
 
-2. Создаем новый Django проект:
+### 2. Создаем новый Django проект:
 - создаем сам проект:
 ```
  (<venv_name>) django-admin startproject <name_of_project>
@@ -23,7 +23,7 @@ $ sudo apt-get install python3 nginx python3-setuptools python3-venv python3-dev
 (<venv_name>) python manage.py startapp <name_of_app>
 ```
 
-3. Создаем БД и настраиваем ее:
+### 3. Создаем БД и настраиваем ее:
 - если сервер БД еще не настроен, то:
 ```
 sudo mysql_secure_installation
@@ -82,7 +82,7 @@ REGISTER_URL = '/register/'
 python manage.py collectstatic
 ```
 
-4. Досоздаем необходимые папки и файлы:
+### 4. Досоздаем необходимые папки и файлы:
 - создаем папку <name_of_app>/templates (уже в самой IDE)
 - создаем файл <name_of_app>/urls.py:
 ```
@@ -110,7 +110,7 @@ def index(request):
     return render(request, "index.html")
 ```
 
-5. Настраиваем Git:
+### 5. Настраиваем Git:
 - для начала переходим в папку где лежит manage.py и делаем: ```git init```
 - заодно сразу создаем гитигнор: ```touch .gitignore```
 и заносим в него что-то типо:
