@@ -57,8 +57,19 @@ DATABASES = {
   }
 }
 TIME_ZONE='Europe/Moscow'
+
 STATIC_URL = '/static/'
-STATIC_ROOT = os.path.join(BASE_DIR,'<name_of_app>/static')
+STATIC_ROOT = os.path.join(BASE_DIR, '<name_of_app>/static')
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, '<name_of_app>/media/')
+
+MAX_UPLOAD_SIZE = "5242880"
+
+LOGIN_URL = '/login/'
+LOGOUT_URL = '/logout/'
+REGISTER_URL = '/register/'
+
 ```
 - делаем миграции БД:
 ```
