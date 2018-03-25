@@ -109,9 +109,13 @@ urlpatterns = [
 - заодно сразу создаем гитигнор: ```touch .gitignore```
 и заносим в него что-то типо:
 ```
-__pycache__/
-/<name_of_app>/migrations/
-/<db_name>
+/app/__pycache__/
+/project/__pycache__/
+/project/templatetags/__pycache__/
+/app/migrations/__pycache__/
+/app/migrations/
+/app/media/
+/db.sqlite3
 /.idea
 ```
 - создаем короткое имя для репозитория:
