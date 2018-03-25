@@ -9,7 +9,7 @@ $ sudo apt-get install python3 nginx python3-setuptools python3-venv python3-dev
 ```
 - накатываем либы в venv:
 ```
-(<venv_name>) pip install django gunicorn mysqlclient 
+(<venv_name>) pip install django gunicorn mysqlclient django-widget-tweaks
 ```
 
 2. Создаем новый Django проект:
