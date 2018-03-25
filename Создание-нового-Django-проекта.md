@@ -103,6 +103,12 @@ urlpatterns = [
     url(r'^', include("<name_of_app>.urls")),
 ]
 ```
+- в файле views.py добавляем:
+```
+# @login_required
+def index(request):
+    return render(request, "index.html")
+```
 
 5. Настраиваем Git:
 - для начала переходим в папку где лежит manage.py и делаем: ```git init```
