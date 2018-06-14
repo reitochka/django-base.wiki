@@ -130,7 +130,7 @@ $ sudo service nginx restart
 ```
 $ sudo /etc/init.d/nginx restart
 ```
-если nginx не запустился то смотрим что запущено на порту: `fuser -v -n tcp 80` и убиваем процесс с помощью `sudo fuser -k 80/tcp`
+если nginx не запустился то смотрим что запущено на порту: `fuser -v -n tcp 80` или `netstat -napl | grep 80` и убиваем процесс с помощью `sudo fuser -k 80/tcp`
 
 14. Создаем конфиг и запускаем gunicorn:
 ```
